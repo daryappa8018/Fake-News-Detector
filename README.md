@@ -1,85 +1,169 @@
-﻿# Fake News Detection using Machine Learning
+<div align="center">
 
-## Overview
-This project implements a machine learning pipeline to classify news articles as **Fake News** or **Real News** based on their textual content. The system uses multiple classifiers trained on a labeled dataset and applies TF-IDF vectorization for feature extraction from the text.
+# 📰 Fake News Detector
+
+**Classifies news articles as fake or real using TF-IDF features and four ML classifiers, and lets you test any article you paste in.**
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF-F7931E?logo=scikitlearn&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-notebook-F37626?logo=jupyter&logoColor=white)
+[![Last commit](https://img.shields.io/github/last-commit/daryappa8018/Fake-News-Detector)](https://github.com/daryappa8018/Fake-News-Detector/commits)
+[![Stars](https://img.shields.io/github/stars/daryappa8018/Fake-News-Detector?style=social)](https://github.com/daryappa8018/Fake-News-Detector)
+
+[Notebook](FinalProjectIIT_Jammu.ipynb) · [Report Bug](https://github.com/daryappa8018/Fake-News-Detector/issues) · [Request Feature](https://github.com/daryappa8018/Fake-News-Detector/issues)
+
+</div>
 
 ---
+
+## Table of Contents
+
+- [About](#about)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+- [Usage](#usage)
+- [Results](#results)
+- [Project Structure](#project-structure)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [FAQ](#faq)
+- [Contact](#contact)
+- [Acknowledgements](#acknowledgements)
+
+---
+
+## About
+
+Misinformation spreads faster than people can fact-check it. This project builds a text-classification pipeline that labels an article as **Fake News** or **Real News** from its content alone.
+
+About 45,000 labelled articles are cleaned, vectorised with TF-IDF and used to train four classifiers side by side. The last 10 articles of each class are held back so you can check the models on text they have never seen.
 
 ## Features
-- Loads and processes two datasets: fake news and real news.
-- Cleans and preprocesses the text data by removing URLs, punctuation, HTML tags, and other noise.
-- Vectorizes text data using TF-IDF (Term Frequency-Inverse Document Frequency).
-- Trains four different classifiers:
-  - Logistic Regression
-  - Decision Tree
-  - Gradient Boosting Classifier
-  - Random Forest Classifier
-- Evaluates the models on a test set and prints detailed classification reports.
-- Provides a simple interface to manually test news articles by inputting text and getting predictions from all models.
 
----
+- ✅ **Text cleaning**: lowercasing and removal of URLs, HTML tags, punctuation, brackets and numbers
+- ✅ **TF-IDF vectorisation** of article text
+- ✅ **Four classifiers compared**: Logistic Regression, Decision Tree, Gradient Boosting, Random Forest
+- ✅ **Classification reports**: precision, recall and F1 for every model
+- ✅ **Manual testing**: paste any article and see each model's verdict
 
-## Dataset
-- **Fake.csv**: Contains labeled fake news articles.
-- **True.csv**: Contains labeled real news articles.
+## Tech Stack
 
-*Both datasets should be placed in the project directory.*
+| Layer          | Technology                           |
+|----------------|--------------------------------------|
+| Language       | Python                               |
+| Data           | Pandas, NumPy                        |
+| NLP / features | Regex cleaning, TF-IDF (scikit-learn)|
+| Models         | scikit-learn                         |
+| Visualization  | Matplotlib, Seaborn                  |
+| Environment    | Jupyter Notebook                     |
 
----
+## Getting Started
 
-## Requirements
+### Prerequisites
 
-- Python 3.x
-- Libraries:
-  - pandas
-  - numpy
-  - seaborn
-  - matplotlib
-  - scikit-learn
+- [Python >= 3.10](https://www.python.org/)
+- About 110 MB of free disk space (the two CSV datasets are included in the repo)
 
-Install dependencies using pip:
-```bash
-pip install pandas numpy seaborn matplotlib scikit-learn
+### Installation
+
+1. **Clone the repo**
+   ```bash
+   git clone https://github.com/daryappa8018/Fake-News-Detector.git
+   cd Fake-News-Detector
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pip install pandas numpy seaborn matplotlib scikit-learn jupyter
+   ```
+
+3. **Open the notebook**
+   ```bash
+   jupyter notebook FinalProjectIIT_Jammu.ipynb
+   ```
+
+## Usage
+
+Run all cells to train and evaluate the models. Then test your own text:
+
+```python
+test_custom_news("""
+WASHINGTON (Reuters) - The Senate on Tuesday passed a bill to ...
+""")
+# -> prediction from each of the four models: "Fake News" / "Not Fake News"
 ```
 
+## Results
+
+Accuracy on the 25% test split (11,220 articles):
+
+| Model               | Accuracy |
+|---------------------|----------|
+| Logistic Regression | 0.99     |
+| Decision Tree       | 1.00     |
+| Gradient Boosting   | 0.99     |
+| Random Forest       | 0.99     |
+
+See the FAQ for why scores this high should be read with care.
+
+## Project Structure
+
+```
+Fake-News-Detector/
+├── FinalProjectIIT_Jammu.ipynb   # full pipeline: load → clean → TF-IDF → train → evaluate → test
+├── Fake.csv                      # fake articles (title, text, subject, date)
+├── True.csv                      # real articles (title, text, subject, date)
+└── README.md
+```
+
+## Roadmap
+
+- [x] Cleaning, TF-IDF and four-model comparison
+- [x] Manual testing on unseen articles
+- [ ] Remove source giveaways (e.g. "(Reuters)") and re-evaluate on a different dataset
+- [ ] Word embeddings and transformer models (e.g. DistilBERT)
+- [ ] Web app for real-time checks (Streamlit / Flask)
+
+## Contributing
+
+Contributions are welcome! 🎉
+
+1. Fork the project
+2. Create your feature branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m "feat: add amazing feature"`
+4. Push to the branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
+
+## FAQ
+
+**Why is accuracy almost 100%?**
+In this dataset, most real articles come from Reuters and start with a dateline like "WASHINGTON (Reuters) -", while fake ones don't. Models can partly learn the *source style* rather than truthfulness, so expect lower accuracy on news from other sources. The roadmap item above addresses this.
+
+**Can I use it to fact-check a news site?**
+Treat it as a learning project, not a fact-checker. It judges writing patterns, not facts.
+
+## Contact
+
+**Daryappa Mane**: [@daryappa8018](https://github.com/daryappa8018)
+**Ishant Nandeshwar**: co-author
+
+Students, Computer Science & Engineering, COEP Technological University, Pune
+
+Project link: [https://github.com/daryappa8018/Fake-News-Detector](https://github.com/daryappa8018/Fake-News-Detector)
+
+## Acknowledgements
+
+- Fake and Real News dataset (ISOT, University of Victoria), via Kaggle
+- [scikit-learn](https://scikit-learn.org/)
+- [Shields.io](https://shields.io/) for badges
+
 ---
 
-## How to Use
+<div align="center">
 
-1. Place `Fake.csv` and `True.csv` in the project folder.
-2. Run the Python script:
-   ```bash
-   python fake_news_detection.py
-   ```
-3. The script will train the models, display classification reports for each, and then prompt you to enter any news text.
-4. Input a news article text to get predictions from all models on whether it is fake or real.
+If you found this project helpful, please give it a ⭐!
 
----
-
-## Code Structure
-
-- Data loading and labeling
-- Data cleaning and preprocessing
-- TF-IDF vectorization
-- Model training and evaluation
-- Manual testing function to predict new samples
-
----
-
-## Future Work
-
-- Improve model accuracy with more advanced NLP techniques like word embeddings.
-- Use deep learning models such as LSTM or Transformers.
-- Develop a web interface for real-time fake news detection.
-- Extend datasets for better generalization.
-
----
-
-## Author
-
-**Daryappa Mane**, 
-**Ishant Nandeshwar** 
-Student, Computer Science Engineering  
-COEP Technological University, Pune
-
-
+</div>
